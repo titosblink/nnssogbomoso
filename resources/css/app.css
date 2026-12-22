@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Sidebar mobile active state */
+@layer utilities {
+    #sidebarNav.active {
+        transform: translateX(0) !important;
+    }
+}
+
+/* Custom scrollbar for sidebar */
+#sidebarNav::-webkit-scrollbar {
+    width: 4px;
+}
+#sidebarNav::-webkit-scrollbar-track {
+    background: transparent;
+}
+#sidebarNav::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
