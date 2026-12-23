@@ -5,56 +5,177 @@
     <link rel="shortcut icon" href="{{ asset('assets/img/logo.png') }}" type="image/x-icon" />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
     <style>
-        .manuscript {
-            font-family: 'Dancing Script', 'Brush Script MT', cursive;
-            font-size: 17px;
-            font-weight: 700;
-            color: #111;
-            letter-spacing: 0.5px;
-            line-height: 1.3;
+    * {
+        font-weight: 700 !important;
+    }
+
+    html, body {
+        font-family: Arial, sans-serif !important;
+        font-size: 11px;
+        font-weight: 700 !important;
+        color: #111;
+    }
+
+    body * {
+        font-weight: 700 !important;
+    }
+
+    .manuscript {
+        font-family: 'Dancing Script', 'Brush Script MT', cursive !important;
+        font-size: 17px;
+        font-weight: 700 !important;
+        color: #111;
+        letter-spacing: 0.5px;
+        line-height: 1.3;
+    }
+
+    .container {
+        width: 1000px;
+        margin: auto;
+        border: 2px solid #000;
+        padding: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td, th {
+        border: 1px solid #000;
+        padding: 3px;
+        text-align: center;
+        font-weight: 700 !important;
+    }
+
+    .no-border td,
+    .header-table td {
+        border: none;
+    }
+
+    .logo {
+        width: 80px;
+    }
+
+    .title {
+        font-weight: 700 !important;
+        font-size: 16px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        font-weight: 700 !important;
+    }
+
+    .section {
+        background: #ddd;
+        font-weight: 700 !important;
+    }
+
+    .left {
+        text-align: left;
+    }
+
+    .rotate {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 10px;
+    }
+
+    .small {
+        font-size: 10px;
+    }
+
+    .doc-cards {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 6px 0;
+    }
+
+    .doc-card {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 8px 12px;
+        min-width: 200px;
+        flex: 1;
+        background: #f8faff;
+    }
+
+    .doc-card-label {
+        font-size: 9px;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        color: #555;
+        margin-bottom: 3px;
+    }
+
+    .doc-card-title {
+        font-size: 11px;
+        font-weight: 700 !important;
+        color: #1a3a7a;
+        margin-bottom: 4px;
+    }
+
+    .doc-card-link {
+        font-size: 11px;
+        color: #1d4ed8;
+        font-weight: 700 !important;
+        text-decoration: none;
+    }
+
+    .doc-print-note {
+        font-size: 10px;
+        color: #555;
+        display: none;
+        font-weight: 700 !important;
+    }
+
+    input, select, button, textarea, label, a, span, div, p, b, strong, i, u {
+        font-weight: 700 !important;
+    }
+
+    @media print {
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
         }
-        body { font-family: Arial, sans-serif; font-size: 11px; }
-        .container { width: 1000px; margin: auto; border: 2px solid #000; padding: 5px; }
-        table { width: 100%; border-collapse: collapse; }
-        td, th { border: 1px solid #000; padding: 3px; text-align: center; }
-        .no-border td { border: none; }
-        .header-table td { border: none; }
-        .logo { width: 80px; }
-        .title { font-weight: bold; font-size: 16px; }
-        .subtitle { font-size: 11px; }
-        .section { background: #ddd; font-weight: bold; }
-        .left { text-align: left; }
-        .rotate { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; }
-        .small { font-size: 10px; }
-        .doc-cards { display:flex; gap:10px; flex-wrap:wrap; margin:6px 0; }
-        .doc-card { border:1px solid #ccc; border-radius:6px; padding:8px 12px; min-width:200px; flex:1; background:#f8faff; }
-        .doc-card-label { font-size:9px; font-weight:bold; text-transform:uppercase; letter-spacing:.5px; color:#555; margin-bottom:3px; }
-        .doc-card-title { font-size:11px; font-weight:bold; color:#1a3a7a; margin-bottom:4px; }
-        .doc-card-link { font-size:11px; color:#1d4ed8; font-weight:600; text-decoration:none; }
-        .doc-print-note { font-size:10px; color:#555; display:none; }
-        @media print {
-            @page { size: A4 portrait; margin: 8mm 10mm; }
 
-            .no-print       { display: none !important; }
-            .doc-card-link  { display: none !important; }
-            .doc-print-note { display: block !important; }
-
-            body {
-                zoom: 0.9;
-                padding: 0 !important;
-                margin: 0 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-
-            .container {
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                box-sizing: border-box !important;
-            }
+        *,
+        *::before,
+        *::after {
+            font-weight: 700 !important;
         }
-    </style>
+
+        .no-print {
+            display: none !important;
+        }
+
+        .doc-card-link {
+            display: none !important;
+        }
+
+        .doc-print-note {
+            display: block !important;
+        }
+
+        body {
+            zoom: 0.9;
+            padding: 0 !important;
+            margin: 0 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+    }
+</style>
 </head>
 <body>
 <div class="no-print" style="background:#1e3a5f;color:#fff;padding:10px 20px;display:flex;align-items:center;gap:16px;margin-bottom:12px;border-radius:6px;flex-wrap:wrap;">
