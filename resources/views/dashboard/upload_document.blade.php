@@ -58,13 +58,29 @@
             <!-- Type -->
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-1">Document Type <span class="text-red-500">*</span></label>
-                <select name="type" required
+                <select name="type" id="docType" required
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option value="">-- Select Type --</option>
                     <option value="invoice"    {{ old('type') == 'invoice'    ? 'selected' : '' }}>School Fees Invoice (Next Term)</option>
                     <option value="assignment" {{ old('type') == 'assignment' ? 'selected' : '' }}>Assignment</option>
                     <option value="newsletter" {{ old('type') == 'newsletter' ? 'selected' : '' }}>Newsletter</option>
                 </select>
+            </div>
+
+            <!-- Parent Status (only shown for invoice) -->
+            <div id="parentStatusWrapper" style="display:none;">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                    Parent Status <span class="text-red-500">*</span>
+                    <span class="text-xs font-normal text-gray-400 ml-1">— who can download this invoice?</span>
+                </label>
+                <select name="parent_status" id="parentStatus"
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">-- Select Parent Category --</option>
+                    <option value="CIV"  {{ old('parent_status') == 'CIV'  ? 'selected' : '' }}>Civilian (CIV)</option>
+                    <option value="NO"   {{ old('parent_status') == 'NO'   ? 'selected' : '' }}>Naval Officer (NO)</option>
+                    <option value="NR"   {{ old('parent_status') == 'NR'   ? 'selected' : '' }}>Naval Rating / Other Rank (NR)</option>
+                </select>
+                <p class="text-xs text-gray-400 mt-1">Only students whose parent matches this category will see this invoice.</p>
             </div>
 
             <!-- Title -->
@@ -129,6 +145,20 @@
         selectAll.checked = [...checkboxes].every(c => c.checked);
         selectAll.indeterminate = !selectAll.checked && [...checkboxes].some(c => c.checked);
     }));
+
+    const docType         = document.getElementById('docType');
+    const parentWrapper   = document.getElementById('parentStatusWrapper');
+    const parentStatus    = document.getElementById('parentStatus');
+
+    function toggleParentStatus() {
+        const isInvoice = docType.value === 'invoice';
+        parentWrapper.style.display = isInvoice ? '' : 'none';
+        parentStatus.required = isInvoice;
+        if (!isInvoice) parentStatus.value = '';
+    }
+
+    docType.addEventListener('change', toggleParentStatus);
+    toggleParentStatus(); // run on page load in case of old() value
 </script>
 
 @include('dashboard.footer')

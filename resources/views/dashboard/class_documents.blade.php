@@ -126,10 +126,20 @@
                                 'assignment' => 'Assignment',
                                 'newsletter' => 'Newsletter',
                             ];
+                            $parentLabels = [
+                                'CIV' => 'Civilian',
+                                'NO'  => 'Naval Officer',
+                                'NR'  => 'NR / Other Rank',
+                            ];
                         @endphp
                         <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $badges[$doc->type] ?? '' }}">
                             {{ $labels[$doc->type] ?? ucfirst($doc->type) }}
                         </span>
+                        @if($doc->type === 'invoice' && $doc->parent_status)
+                        <span class="ml-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
+                            {{ $parentLabels[$doc->parent_status] ?? $doc->parent_status }}
+                        </span>
+                        @endif
                     </td>
                     <td class="px-4 py-3 text-gray-700">{{ $doc->class_name }}</td>
                     <td class="px-4 py-3 text-gray-700">{{ $doc->term }} TERM &mdash; {{ $doc->session }}</td>

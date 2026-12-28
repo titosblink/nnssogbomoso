@@ -912,7 +912,9 @@ public function viewresult(Request $request, $id)
         $classDocuments = ClassDocument::where('class_name', $Students->clas)
             ->where('session', $currentSession)
             ->orderBy('type')
-            ->get();
+            ->get()
+            ->filter(fn($doc) => $this->documentVisibleToStudent($doc, $Students->parent))
+            ->values();
 
         $data = [
             'fullname'               => $fullname,
@@ -1016,7 +1018,9 @@ public function myresult(Request $request)
         $classDocuments = ClassDocument::where('class_name', $Students->clas)
             ->where('session', $currentSession)
             ->orderBy('type')
-            ->get();
+            ->get()
+            ->filter(fn($doc) => $this->documentVisibleToStudent($doc, $Students->parent))
+            ->values();
 
         $data = [
             'fullname'               => $fullname,
@@ -1980,6 +1984,7 @@ public function assignclass($id)
             'class_names'   => 'required|array|min:1',
             'class_names.*' => 'required|string|max:100',
             'type'          => 'required|in:invoice,assignment,newsletter',
+            'parent_status' => 'required_if:type,invoice|nullable|in:CIV,NO,NR',
             'title'         => 'required|string|max:255',
             'document'      => 'required|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240',
             'session'       => 'required|string|max:20',
@@ -1993,10 +1998,13 @@ public function assignclass($id)
 
         $file->move(public_path('documents'), $filename);
 
+        $parentStatus = ($request->type === 'invoice') ? $request->parent_status : null;
+
         foreach ($request->class_names as $className) {
             ClassDocument::create([
                 'class_name'    => $className,
                 'type'          => $request->type,
+                'parent_status' => $parentStatus,
                 'title'         => $request->title,
                 'filename'      => $filename,
                 'original_name' => $originalName,
@@ -2042,6 +2050,25 @@ public function assignclass($id)
     // ---------------------------------------------------------------
     // Item 8: Dashboard with live statistics (handled in HomeController)
     // ---------------------------------------------------------------
+
+    private function documentVisibleToStudent($doc, ?string $studentParent): bool
+    {
+        // Non-invoice documents are visible to everyone
+        if ($doc->type !== 'invoice') return true;
+
+        // Invoice with no parent filter: visible to all
+        if (!$doc->parent_status) return true;
+
+        $status = strtoupper(trim($doc->parent_status));
+        $parent = strtoupper(trim($studentParent ?? ''));
+
+        // NR and "Other Rank" are treated as the same category
+        if ($status === 'NR') {
+            return in_array($parent, ['NR', 'OTHER RANK', 'OTHER_RANK', 'NAVAL RATING']);
+        }
+
+        return $parent === $status;
+    }
 
     private function normalizeClassGroup(string $name): ?string
     {
